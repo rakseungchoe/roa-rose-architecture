@@ -1,0 +1,72 @@
+# 환경변수 / 시크릿
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 데이터베이스 (시크릿/사용자 데이터 포함)
+*.db
+*.db-shm
+*.db-wal
+*.db.backup_*
+# 이름을 바꿔 보관하는 로컬 DB 사본. *.db 로 안 끝나 위 규칙에 안 걸린다
+# (security_data.db.local-archive-20260822 이 실제로 ?? 로 잡혔다).
+*.local-archive-*
+# 위 두 규칙은 접미사를 하나씩 쫓아가는 방식이라 계속 샌다 —
+# security_data.db.before_* (운영 서버 수동 백업, 최대 61MB) 가 실제로
+# 빠져나갔다. 접미사가 무엇이든 운영 DB 이름으로 시작하면 전부 차단한다.
+security_data.db*
+# 백업 스크립트 산출물 (scripts/backup_db_to_gcs.py). 정상 경로는 /var/tmp
+# 이지만 수동 실행이 저장소 안에 떨굴 수 있다.
+*.db.gz
+
+# 로그
+logs/
+*.log
+
+# 리포트 생성물 — 고객 위협 데이터(이메일·도메인)가 평문으로 담긴다.
+# reports/ 를 통째로 막으면 정상 추적 중인 bandit/pip-audit 리포트와
+# 인벤토리 md 까지 가려지므로 확장자 단위로 차단한다.
+# 2026-09-03: reports/*.csv 5개가 실제로 커밋돼 있었다 (123144c) —
+# 일별 CSV 백업 기능은 폐지됐지만 월간 PDF 는 계속 여기에 쓴다.
+reports/*.csv
+reports/*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 사용자 세션
+sessions/
+
+# 빌드 산출물
+dist/
+build/
+node_modules/
+
+# 임시 파일
+tmp/
+*.tmp
+
+# 로컬 개발 가드 마커 — 운영에는 절대 존재하면 안 됨 (2026-08-22)
+.roa-dev
+
+# 가상환경
+.venv/
+venv/

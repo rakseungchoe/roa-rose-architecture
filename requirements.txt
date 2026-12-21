@@ -1,0 +1,46 @@
+# Roa Rose — 직접 의존성 (운영 venv 기준).
+# 부수 의존성은 pip 가 자동 해결.
+# 운영-개발 동기화는 TD-018 참조 (docs/tech_debt.md).
+#
+# 운영 배포 시점: 9~10~11단계 통째로 검증 후 한 번에.
+
+# 웹 프레임워크
+Flask==3.1.3
+Flask-Limiter>=3.0
+Flask-JWT-Extended>=4.5
+gunicorn==25.3.0
+
+# 스케줄러
+APScheduler==3.11.2
+
+# 보안 / 인증
+bcrypt==5.0.0
+cryptography>=49.0   # 3차 주의-7: 48.0.0 이하 PYSEC-2026-3552~3554 취약
+PyJWT>=2.13          # 3차 주의-7: 2.12.x PYSEC-2026-175~179 취약 (JWT refresh)
+python-dotenv==1.2.2
+
+# AI / LLM
+anthropic==0.96.0
+
+# 외부 API / 수집
+python-telegram-bot==22.7
+requests==2.33.1
+python-nmap==0.7.1
+tldextract==5.3.1
+dnspython==2.8.0
+
+# 이메일 전송 (회원가입 인증 · 비밀번호 재설정)
+resend==2.30.0
+
+# DTO 검증
+pydantic==2.13.3
+
+# 리포트 / 출력
+reportlab==4.4.10
+pillow==12.3.0
+
+# 보안 핀 — transitive 의존성이지만 CVE 회피 위해 하한 명시.
+# 2026-05-17 Stage 12 Track 1: urllib3 2.6.3 → 2.7.0
+#   CVE-2026-44431 (cross-origin redirect 헤더 누출, low-level API)
+#   CVE-2026-44432 (Brotli streaming 디컴프레션 자원 소비, CWE-409)
+urllib3>=2.7.0

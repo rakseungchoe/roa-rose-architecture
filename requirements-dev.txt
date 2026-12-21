@@ -1,0 +1,20 @@
+# Roa Rose — 개발/테스트 전용 의존성.
+# 운영 배포에는 포함되지 않는다.
+# 운영 의존성은 자동 포함 (-r requirements.txt).
+#
+# 신규 dev 환경 setup:
+#   pip install -r requirements-dev.txt
+# 운영 환경 setup:
+#   pip install -r requirements.txt
+#
+# 부수 의존성은 pip 자동 해결 — 직접 도구만 명시 (TD-018 정책).
+
+-r requirements.txt
+
+# 테스트
+pytest>=9.0
+
+# 보안 감사 (12단계)
+bandit>=1.9
+safety>=3.7
+pip-audit>=2.10
